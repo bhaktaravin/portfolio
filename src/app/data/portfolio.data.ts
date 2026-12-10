@@ -136,7 +136,7 @@ export const PROFILE = {
   location: 'Fremont, CA',
   availability: 'Available for freelance',
   availabilityStatus: 'available' as const,
-  siteUrl: 'https://ravinbhaktaresume.netlify.app',
+  siteUrl: 'https://www.ravinbhaktaresume.com',
   siteDescription:
     'Freelance full-stack and AI web developer. I build and deploy client websites, web apps, and LLM-powered marketing tools.',
   resumeLink: 'assets/resume.pdf',
