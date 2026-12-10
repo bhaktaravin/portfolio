@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ravinbhaktaresume.netlify.app/sitemap.xml
+Sitemap: https://www.ravinbhaktaresume.com/sitemap.xml

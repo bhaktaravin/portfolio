@@ -3,7 +3,7 @@ const path = require("path");
 
 // Builds public/sitemap.xml from the slugs in portfolio.data.ts so new blog
 // posts and case studies are picked up without editing the sitemap by hand.
-const SITE_URL = "https://ravinbhaktaresume.netlify.app";
+const SITE_URL = "https://www.ravinbhaktaresume.com";
 
 const dataPath = path.resolve(__dirname, "../src/app/data/portfolio.data.ts");
 const source = fs.readFileSync(dataPath, "utf8");
