@@ -16,7 +16,12 @@
   </section>
 
   <section id="testimonials" class="testimonials section">
-    <app-testimonials></app-testimonials>
+    <!-- Deferred so the Firebase SDK only downloads when this section nears the viewport -->
+    @defer (on viewport; prefetch on idle) {
+      <app-testimonials></app-testimonials>
+    } @placeholder {
+      <div class="testimonials-placeholder" style="min-height: 400px"></div>
+    }
   </section>
 
   <section id="process" class="process section">
