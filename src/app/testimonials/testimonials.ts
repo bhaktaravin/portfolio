@@ -1,16 +1,20 @@
-import { Component, inject } from "@angular/core";
+import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+// Plain Firebase SDK (not AngularFire DI) so it only loads with this component,
+// which home.html renders inside @defer.
+import { getApp, getApps, initializeApp } from "firebase/app";
 import {
-  Firestore,
-  collection,
   addDoc,
-  collectionData,
+  collection,
+  getFirestore,
+  onSnapshot,
   query,
   where,
-} from "@angular/fire/firestore";
+} from "firebase/firestore";
 import { Observable } from "rxjs";
 import { SOCIAL_LINKS } from "../data/portfolio.data";
+import { environment } from "../../environments/environment";
 
 interface NewTestimonial {
   name: string;
@@ -219,7 +223,9 @@ function md5(str: string): string {
   styleUrls: ["./testimonials.css"],
 })
 export class TestimonialsComponent {
-  private readonly firestore: Firestore = inject(Firestore);
+  private readonly firestore = getFirestore(
+    getApps().length ? getApp() : initializeApp(environment.firebase),
+  );
   testimonials$: Observable<Testimonial[]>;
   readonly linkedInUrl =
     SOCIAL_LINKS.find((s) => s.platform === "LinkedIn")?.url ?? "#";
@@ -240,9 +246,16 @@ export class TestimonialsComponent {
     const testimonialsRef = collection(this.firestore, "testimonials");
     // Firestore rules don't filter: the query itself must only match approved docs.
     const approved = query(testimonialsRef, where("approved", "==", true));
-    this.testimonials$ = collectionData(approved, {
-      idField: "id",
-    }) as Observable<Testimonial[]>;
+    this.testimonials$ = new Observable<Testimonial[]>((subscriber) =>
+      onSnapshot(
+        approved,
+        (snap) =>
+          subscriber.next(
+            snap.docs.map((d) => ({ id: d.id, ...(d.data() as Testimonial) })),
+          ),
+        (err) => subscriber.error(err),
+      ),
+    );
   }
 
   gravatarUrl(email?: string, size = 120): string {

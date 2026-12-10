@@ -519,7 +519,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     company: 'Freelance',
     title: 'Full-Stack & AI Web Developer',
     location: 'Fremont, CA',
-    start: 'Jul 2025',
+    start: 'Jun 2025',
     end: 'Present',
     details: [
       'Freelance client work — websites, web apps, and AI-assisted marketing: copy, social posts, ad creative, and campaign assets generated and refined with LLM workflows.',
@@ -632,7 +632,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Introduction to Cybersecurity Careers',
     issuer: 'IBM',
     date: 'Aug 2025',
-    credentialId: '4ZZO6LCO4RNJ',
+    credentialId: '4Z2O6LCO4RNJ',
     credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/4Z2O6LCO4RNJ',
   },
   {
