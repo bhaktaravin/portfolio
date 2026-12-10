@@ -1,1 +1,4 @@
+# Send the old netlify.app address to the custom domain (must come before the SPA fallback)
+https://ravinbhaktaresume.netlify.app/* https://www.ravinbhaktaresume.com/:splat 301!
+
 /* /index.html 200
