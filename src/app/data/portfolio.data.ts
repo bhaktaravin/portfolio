@@ -330,6 +330,7 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/bhaktaravin/orbit-station',
     image: 'assets/orbit-station.jpg',
     featured: true,
+    result: 'Renders any GitHub profile as a live, explorable 3D scene, with no backend',
     caseStudy: {
       problem:
         'Contribution graphs and profile stats are static and easy to ignore — they don\'t make years of GitHub activity feel like anything.',
