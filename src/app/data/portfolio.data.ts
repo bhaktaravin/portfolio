@@ -395,7 +395,8 @@ export const PROJECTS: Project[] = [
     title: 'Oxide Desktop',
     description:
       'A desktop environment simulation in Rust and egui: draggable, snapping windows, a taskbar, a searchable Start menu, and working apps including a notepad, file explorer, and live task manager.',
-    technologies: ['Rust', 'egui', 'Desktop'],
+    technologies: ['Rust', 'WebAssembly', 'egui'],
+    liveUrl: 'https://bhaktaravin.github.io/Oxide-Desktop/',
     githubUrl: 'https://github.com/bhaktaravin/Oxide-Desktop',
     image: 'assets/oxide-desktop.jpg',
     featured: true,
@@ -404,9 +405,9 @@ export const PROJECTS: Project[] = [
       problem:
         'Desktop environments feel simple until you build one: windows have to stack, focus, snap, and restore correctly, and every app has to behave when it is resized or closed. I wanted to work through those details in Rust.',
       solution:
-        'Built a window manager on top of egui that tracks each window\'s position, stacking order, and snap state, and draws its own title bars, icons, graphs, and wallpapers in code. The apps work with real files and live system stats, and Notepad asks before discarding unsaved work.',
+        'Built a window manager on top of egui that tracks each window\'s position, stacking order, and snap state, and draws its own title bars, icons, graphs, and wallpapers in code. On the desktop, the apps work with real files and live system stats, and Notepad asks before discarding unsaved work.',
       impact:
-        'A self-contained native app that runs from one cargo command, with an automated test suite that drives the whole desktop without a display to check dragging, snapping, search, and unsaved-change prompts.',
+        'Runs as a native app or in the browser through WebAssembly, with an automated test suite that drives the whole desktop without a display to check dragging, snapping, search, and unsaved-change prompts.',
       highlights: [
         'Window snapping to halves, quarters, or full size with a live preview',
         'Task manager with one-minute CPU and memory graphs',
